@@ -1,0 +1,54 @@
+# ---- Secrets and local configuration -------------------------------------
+# Every env file except the documented example. Anywhere in the repo.
+.env
+.env.*
+!.env.example
+
+# Personal notes kept out of the repository.
+*.local.md
+
+# Certificates and keys never belong in git.
+*.pem
+*.key
+*.crt
+*.p12
+
+# ---- Local data ------------------------------------------------------------
+backups/
+
+# ---- Python ----------------------------------------------------------------
+__pycache__/
+*.py[oc]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+wheels/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ---- Node / Next.js --------------------------------------------------------
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+
+# ---- Logs ------------------------------------------------------------------
+*.log
+
+# ---- Editors and OS --------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ---- Not part of the project -----------------------------------------------
+# The original assessment document is not distributed with the code.
+FULL-STACK DEVELOPER*.pdf
