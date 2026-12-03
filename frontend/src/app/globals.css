@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* Warm paper + ink palette. One accent (brick), used sparingly. */
+@theme {
+  --color-paper: #f4efe6;
+  --color-sheet: #faf7f1;
+  --color-ink: #26231e;
+  --color-ink-soft: #6a6358;
+  --color-line: #ddd4c5;
+  --color-line-strong: #c4b9a5;
+  --color-brick: #a4401f;
+  --color-brick-dark: #86331a;
+  --color-moss: #48663a;
+  --color-ochre: #9a6a14;
+  --color-denim: #35566e;
+  --color-teal: #2b6862;
+  --color-stone: #8b8376;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display), ui-serif, Georgia, serif;
+
+  --radius-sm: 3px;
+}
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+::selection {
+  background: #e9cdb9;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brick);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* subtle paper grain so large flat areas don't feel like a SaaS template */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  z-index: 0;
+}
+body > * {
+  position: relative;
+  z-index: 1;
+}
